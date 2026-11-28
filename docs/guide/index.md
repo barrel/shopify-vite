@@ -32,7 +32,7 @@ Once you have installed the preset, you do not need to follow the rest of the in
 
 ### Installing Node
 
-You must ensure that Node.js (16+) and NPM are installed before running Vite and the Shopify plugin:
+You must ensure that Node.js (22.23.4+ or 24.22.1+) and NPM are installed before running Vite and the Shopify plugin:
 
 ```bash
 node -v
