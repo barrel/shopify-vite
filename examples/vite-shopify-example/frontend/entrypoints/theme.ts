@@ -1,4 +1,5 @@
 import 'vite/modulepreload-polyfill'
+import '~/components/app'
 import viteLogo from '@/images/vite.svg'
 import shopifyLogo from '@/images/shopify.svg'
 import { setupCounter } from '~/components/counter'

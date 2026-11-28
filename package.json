@@ -22,7 +22,7 @@
     "test": "turbo run test --filter=vite-plugin-*"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
   },
   "devDependencies": {
     "@changesets/cli": "^2.23.0",

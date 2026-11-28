@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { AddressInfo } from 'node:net'
-import { Manifest, Plugin, ResolvedConfig, normalizePath } from 'vite'
+import { Manifest, Plugin, ResolvedConfig, normalizePath, ManifestChunk } from 'vite'
 import createDebugger from 'debug'
 import startTunnel from '@shopify/plugin-cloudflare/hooks/tunnel'
 import { renderInfo, isTTY } from '@shopify/cli-kit/node/ui'
@@ -130,7 +130,7 @@ export default function shopifyHTML (options: Required<Options>): Plugin {
       ) as Manifest
 
       Object.keys(manifest).forEach((src) => {
-        const { file, isEntry, css, imports } = manifest[src]
+        const { file, isEntry } = manifest[src]
         const ext = path.extname(src)
 
         // Generate tags for JS and CSS entry points
@@ -145,32 +145,10 @@ export default function shopifyHTML (options: Required<Options>): Plugin {
           } else {
             // Render script tag for JS entry
             tagsForEntry.push(scriptTag(file, options.versionNumbers))
-
-            if (typeof imports !== 'undefined' && imports.length > 0) {
-              imports.forEach((importFilename: string) => {
-                const chunk = manifest[importFilename]
-                const { css } = chunk
-                if (config.build.modulePreload !== false) {
-                  // Render preload tags for JS imports
-                  tagsForEntry.push(preloadScriptTag(chunk.file, options.versionNumbers))
-                }
-
-                // Render style tag for JS imports
-                if (typeof css !== 'undefined' && css.length > 0) {
-                  css.forEach((cssFileName: string) => {
-                    // Render style tag for imported CSS file
-                    tagsForEntry.push(stylesheetTag(cssFileName, options.versionNumbers))
-                  })
-                }
-              })
-            }
-
-            if (typeof css !== 'undefined' && css.length > 0) {
-              css.forEach((cssFileName: string) => {
-                // Render style tag for imported CSS file
-                tagsForEntry.push(stylesheetTag(cssFileName, options.versionNumbers))
-              })
-            }
+            // Render preload tags for JS imports
+            tagsForEntry.push(...getPreloadLinksForChunk(manifest[src]))
+            // Render style tags for the entry and its imports
+            tagsForEntry.push(...getCssTagsForChunk(manifest[src]))
           }
 
           assetTags.push(viteEntryTag(entryPaths, tagsForEntry.join('\n  '), assetTags.length === 0))
@@ -186,6 +164,63 @@ export default function shopifyHTML (options: Required<Options>): Plugin {
 
       // Write vite-tag snippet for production build
       fs.writeFileSync(viteTagSnippetPath, viteTagSnippetContent)
+
+      function getPreloadLinksForChunk (
+        chunk: ManifestChunk,
+        seen = new Set<string>([chunk.file])
+      ): string[] {
+        if (config.build.modulePreload === false) {
+          return []
+        }
+
+        const tags: string[] = []
+
+        for (const importFilename of chunk.imports ?? []) {
+          const importedChunk = manifest[importFilename]
+
+          if (importedChunk === undefined || seen.has(importedChunk.file)) {
+            continue
+          }
+
+          // Dependencies first, matching Vite's own preload order
+          seen.add(importedChunk.file)
+          tags.push(...getPreloadLinksForChunk(importedChunk, seen))
+          tags.push(preloadScriptTag(importedChunk.file, options.versionNumbers))
+        }
+
+        return tags
+      }
+
+      function getCssTagsForChunk (
+        chunk: ManifestChunk,
+        seenChunks = new Set<string>([chunk.file]),
+        seenCss = new Set<string>()
+      ): string[] {
+        const tags: string[] = []
+
+        // Dependencies' CSS first, so the entry's own styles win the cascade
+        for (const importFilename of chunk.imports ?? []) {
+          const importedChunk = manifest[importFilename]
+
+          if (importedChunk === undefined || seenChunks.has(importedChunk.file)) {
+            continue
+          }
+
+          seenChunks.add(importedChunk.file)
+          tags.push(...getCssTagsForChunk(importedChunk, seenChunks, seenCss))
+        }
+
+        for (const cssFileName of chunk.css ?? []) {
+          if (seenCss.has(cssFileName)) {
+            continue
+          }
+
+          seenCss.add(cssFileName)
+          tags.push(stylesheetTag(cssFileName, options.versionNumbers))
+        }
+
+        return tags
+      }
     }
   }
 }
