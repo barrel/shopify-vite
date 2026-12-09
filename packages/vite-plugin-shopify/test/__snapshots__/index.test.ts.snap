@@ -10,15 +10,20 @@ exports[`vite-plugin-shopify > builds out .liquid files for production 1`] = `
   assign path = entry | replace: '@@/', '../../resources/js/' | replace: '~/', '../' | replace: '@/', '../'
 %}
 {% if path == "/test/__fixtures__/frontend/entrypoints/customers.js" or path == "customers.js" %}
-  <script src="{{ 'customers-MM9Bv3NP.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <script src="{{ 'customers-CpmKCIKd.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
-  <link rel="modulepreload" href="{{ 'foo-CpK_S8xR.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'product-Bw3-_JAB.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'foo-CXLlvi6I.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  {{ 'product-CAlMT8RN.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'foo-Dei2f1sT.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'customers-CTbC3cH9.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/test/__fixtures__/frontend/entrypoints/product.js" or path == "product.js" %}
+  <script src="{{ 'product-Bw3-_JAB.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  {{ 'product-CAlMT8RN.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.css" or path == "theme.css" %}
   {{ 'theme-y6Yj_vm2.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.js" or path == "theme.js" %}
-  <script src="{{ 'theme-Df-cUSaP.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <script src="{{ 'theme-Dmf4F9KS.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
 {% endif %}
 "
@@ -34,15 +39,20 @@ exports[`vite-plugin-shopify > builds out .liquid files for production with vers
   assign path = entry | replace: '@@/', '../../resources/js/' | replace: '~/', '../' | replace: '@/', '../'
 %}
 {% if path == "/test/__fixtures__/frontend/entrypoints/customers.js" or path == "customers.js" %}
-  <script src="{{ 'customers-MM9Bv3NP.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+  <script src="{{ 'customers-CvLSIqdK.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url }}" crossorigin="anonymous">
-  <link rel="modulepreload" href="{{ 'foo-CpK_S8xR.js' | asset_url }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'product-Bw3-_JAB.js' | asset_url }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'foo-CXLlvi6I.js' | asset_url }}" crossorigin="anonymous">
+  {{ 'product-CAlMT8RN.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'foo-Dei2f1sT.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'customers-CTbC3cH9.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/test/__fixtures__/frontend/entrypoints/product.js" or path == "product.js" %}
+  <script src="{{ 'product-Bw3-_JAB.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+  {{ 'product-CAlMT8RN.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.css" or path == "theme.css" %}
   {{ 'theme-y6Yj_vm2.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.js" or path == "theme.js" %}
-  <script src="{{ 'theme-Df-cUSaP.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+  <script src="{{ 'theme-Dmf4F9KS.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
   <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url }}" crossorigin="anonymous">
 {% endif %}
 "
