@@ -8,6 +8,10 @@ describe('vite-plugin-shopify', () => {
   it('builds out .liquid files for production', async () => {
     await build({
       logLevel: 'silent',
+      build: {
+        // Vite 8 (Rolldown) doesn't hoist transitive imports, so nested chunks stay nested in the manifest
+        rollupOptions: { output: { hoistTransitiveImports: false } }
+      },
       plugins: [
         shopify({
           themeRoot: path.join(__dirname, '__fixtures__'),
