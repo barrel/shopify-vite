@@ -10,21 +10,22 @@ exports[`vite-plugin-shopify > builds out .liquid files for production 1`] = `
   assign path = entry | replace: '@@/', '../../resources/js/' | replace: '~/', '../' | replace: '@/', '../'
 %}
 {% if path == "/test/__fixtures__/frontend/entrypoints/customers.js" or path == "customers.js" %}
-  <script src="{{ 'customers-CpmKCIKd.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
-  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
-  <link rel="modulepreload" href="{{ 'product-Bw3-_JAB.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
-  <link rel="modulepreload" href="{{ 'foo-CXLlvi6I.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
-  {{ 'product-CAlMT8RN.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
+  <script src="{{ 'customers-BfC9ZSdi.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-P2Xu9kJm.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'bar-BcuUA9Ix.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'foo-B_nO8Tm6.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  {{ 'bar-CAlMT8RN.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'foo-Dei2f1sT.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'customers-CTbC3cH9.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/product.js" or path == "product.js" %}
-  <script src="{{ 'product-Bw3-_JAB.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
-  {{ 'product-CAlMT8RN.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
+  <script src="{{ 'product-BAjo2Qmt.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <link rel="modulepreload" href="{{ 'bar-BcuUA9Ix.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  {{ 'bar-CAlMT8RN.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.css" or path == "theme.css" %}
   {{ 'theme-y6Yj_vm2.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.js" or path == "theme.js" %}
-  <script src="{{ 'theme-Dmf4F9KS.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
-  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
+  <script src="{{ 'theme-XvVIZwmW.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-P2Xu9kJm.js' | asset_url | split: '?' | first }}" crossorigin="anonymous">
 {% endif %}
 "
 `;
@@ -39,21 +40,22 @@ exports[`vite-plugin-shopify > builds out .liquid files for production with vers
   assign path = entry | replace: '@@/', '../../resources/js/' | replace: '~/', '../' | replace: '@/', '../'
 %}
 {% if path == "/test/__fixtures__/frontend/entrypoints/customers.js" or path == "customers.js" %}
-  <script src="{{ 'customers-CvLSIqdK.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
-  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url }}" crossorigin="anonymous">
-  <link rel="modulepreload" href="{{ 'product-Bw3-_JAB.js' | asset_url }}" crossorigin="anonymous">
-  <link rel="modulepreload" href="{{ 'foo-CXLlvi6I.js' | asset_url }}" crossorigin="anonymous">
-  {{ 'product-CAlMT8RN.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+  <script src="{{ 'customers-BfC9ZSdi.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-P2Xu9kJm.js' | asset_url }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'bar-BcuUA9Ix.js' | asset_url }}" crossorigin="anonymous">
+  <link rel="modulepreload" href="{{ 'foo-B_nO8Tm6.js' | asset_url }}" crossorigin="anonymous">
+  {{ 'bar-CAlMT8RN.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'foo-Dei2f1sT.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'customers-CTbC3cH9.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/product.js" or path == "product.js" %}
-  <script src="{{ 'product-Bw3-_JAB.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
-  {{ 'product-CAlMT8RN.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+  <script src="{{ 'product-BAjo2Qmt.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+  <link rel="modulepreload" href="{{ 'bar-BcuUA9Ix.js' | asset_url }}" crossorigin="anonymous">
+  {{ 'bar-CAlMT8RN.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.css" or path == "theme.css" %}
   {{ 'theme-y6Yj_vm2.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend/entrypoints/theme.js" or path == "theme.js" %}
-  <script src="{{ 'theme-Dmf4F9KS.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
-  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-B5Qt9EMX.js' | asset_url }}" crossorigin="anonymous">
+  <script src="{{ 'theme-XvVIZwmW.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+  <link rel="modulepreload" href="{{ 'modulepreload-polyfill-P2Xu9kJm.js' | asset_url }}" crossorigin="anonymous">
 {% endif %}
 "
 `;
@@ -68,13 +70,13 @@ exports[`vite-plugin-shopify > builds out .liquid files for production without m
   assign path = entry | replace: '~/', '../' | replace: '@/', '../'
 %}
 {% if path == "/test/__fixtures__/frontend-no-preload/entrypoints/customers.js" or path == "customers.js" %}
-  <script src="{{ 'customers-DbISg_-d.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <script src="{{ 'customers-ByltQZaJ.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
   {{ 'foo-Dei2f1sT.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
   {{ 'customers-CTbC3cH9.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend-no-preload/entrypoints/theme.css" or path == "theme.css" %}
   {{ 'theme-y6Yj_vm2.css' | asset_url | split: '?' | first | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/test/__fixtures__/frontend-no-preload/entrypoints/theme.js" or path == "theme.js" %}
-  <script src="{{ 'theme-lYmnRxhD.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
+  <script src="{{ 'theme-DzTHzNLI.js' | asset_url | split: '?' | first }}" type="module" crossorigin="anonymous"></script>
 {% endif %}
 "
 `;

@@ -9,6 +9,8 @@
     "node_modules"
   ],
   "compilerOptions": {
+    // Vite 8 only exposes its types through package.json `exports`, which `node` resolution ignores
+    "moduleResolution": "bundler",
     "baseUrl": "./",
     "paths": {
       "@shopify/cli-kit/*": ["./node_modules/@shopify/cli-kit/dist/public/*"],

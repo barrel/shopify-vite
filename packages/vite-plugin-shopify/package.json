@@ -29,7 +29,7 @@
     "build": "tsup src/index.ts --dts --format esm --clean --publicDir --shims",
     "watch": "tsup src/index.ts --dts --format esm --watch --publicDir --shims",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run --no-file-parallelism"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "tsconfig": "workspace:*",
+    "vite": "^8.3.8",
     "vitest": "^3.2.7"
   }
 }
